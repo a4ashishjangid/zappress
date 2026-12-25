@@ -1,4 +1,4 @@
-﻿# =============================================================
+# =============================================================
 #  ZapPress — Release Packager
 #  Usage:  .\package-plugin.ps1
 #          .\package-plugin.ps1 -Version "1.2.0"
@@ -24,7 +24,7 @@ if ($Version -eq "") {
     if ($header -match "Version:\s+([\d.]+)") {
         $Version = $Matches[1]
     } else {
-        $Version = "0.0.1"
+        $Version = "1.0.0"
     }
 }
 
@@ -85,6 +85,7 @@ $Includes = @(
     "license.txt",
     "readme.txt",
     "includes",
+    "assets\brand",
     "admin\build",
     "admin\class-zappress-admin.php"
 )

@@ -124,6 +124,9 @@ class ZapPress_DB {
 	public static function delete_workflow( $id ) {
 		global $wpdb;
 		$table = $wpdb->prefix . 'zappress_workflows';
+		delete_option( 'zappress_last_trigger_' . intval( $id ) );
+		delete_option( 'zappress_workflow_last_run_' . intval( $id ) );
+		delete_option( 'zappress_workflow_last_sched_' . intval( $id ) );
 		return $wpdb->delete( $table, [ 'id' => $id ] ) !== false;
 	}
 
@@ -165,6 +168,9 @@ class ZapPress_DB {
 
 		$creds_json = wp_json_encode( isset( $data['credentials'] ) ? $data['credentials'] : [] );
 		$encrypted_creds = ZapPress_Encryption::encrypt( $creds_json );
+		if ( false === $encrypted_creds ) {
+			return false;
+		}
 
 		$inserted = $wpdb->insert(
 			$table,
@@ -201,7 +207,11 @@ class ZapPress_DB {
 		}
 		if ( isset( $data['credentials'] ) ) {
 			$creds_json = wp_json_encode( $data['credentials'] );
-			$fields['credentials'] = ZapPress_Encryption::encrypt( $creds_json );
+			$encrypted = ZapPress_Encryption::encrypt( $creds_json );
+			if ( false === $encrypted ) {
+				return false;
+			}
+			$fields['credentials'] = $encrypted;
 		}
 		if ( isset( $data['status'] ) ) {
 			$fields['status'] = sanitize_text_field( $data['status'] );
@@ -215,6 +225,29 @@ class ZapPress_DB {
 
 		$updated = $wpdb->update( $table, $fields, [ 'id' => $id ] );
 		return $updated !== false;
+	}
+
+	/**
+	 * One-time migration: re-encrypt legacy (AES-CTR) credentials with authenticated AES-GCM.
+	 * Rows that cannot be decrypted are left untouched.
+	 */
+	public static function reencrypt_connections() {
+		global $wpdb;
+		$table = $wpdb->prefix . 'zappress_connections';
+		$rows  = $wpdb->get_results( "SELECT id, credentials FROM $table", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		foreach ( (array) $rows as $row ) {
+			if ( ! ZapPress_Encryption::is_legacy( $row['credentials'] ) ) {
+				continue;
+			}
+			$plain = ZapPress_Encryption::decrypt( $row['credentials'] );
+			if ( '' === $plain || null === json_decode( $plain, true ) ) {
+				continue;
+			}
+			$new = ZapPress_Encryption::encrypt( $plain );
+			if ( $new ) {
+				$wpdb->update( $table, [ 'credentials' => $new ], [ 'id' => $row['id'] ] );
+			}
+		}
 	}
 
 	/**
@@ -305,12 +338,17 @@ class ZapPress_DB {
 		$workflows = $wpdb->get_results( "SELECT status, COUNT(*) as count FROM $table_workflows GROUP BY status", ARRAY_A );
 		$logs = $wpdb->get_results( "SELECT status, COUNT(*) as count FROM $table_logs GROUP BY status", ARRAY_A );
 
+		// Workflows whose most recent execution failed.
+		$failing = intval( $wpdb->get_var(
+			"SELECT COUNT(*) FROM $table_workflows w WHERE (SELECT l.status FROM $table_logs l WHERE l.workflow_id = w.id ORDER BY l.id DESC LIMIT 1) = 'failed'"
+		) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+
 		$stats = [
 			'workflows' => [
 				'total'  => 0,
 				'active' => 0,
 				'paused' => 0,
-				'failed' => 0, // In standard dashboard, counts paused or logs failures
+				'failed' => $failing,
 			],
 			'executions' => [
 				'success' => 0,
@@ -344,7 +382,7 @@ class ZapPress_DB {
 	 * @param string $token Incoming webhook secret token.
 	 * @return array|null Matched workflow record or null.
 	 */
-	public static function get_active_workflow_by_webhook_token( $token ) {
+	public static function get_active_workflow_by_webhook_token( $token, $only_active = true ) {
 		global $wpdb;
 		$table = $wpdb->prefix . 'zappress_workflows';
 		$token_clean = sanitize_text_field( $token );
@@ -355,7 +393,7 @@ class ZapPress_DB {
 		$token_like = '%' . $wpdb->esc_like( $token_clean ) . '%';
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT * FROM $table WHERE status = 'active' AND trigger_type = 'webhook' AND trigger_config LIKE %s",
+				"SELECT * FROM $table WHERE " . ( $only_active ? "status = 'active' AND " : '' ) . "trigger_type = 'webhook' AND trigger_config LIKE %s",
 				$token_like
 			),
 			ARRAY_A
@@ -392,6 +430,26 @@ class ZapPress_DB {
 
 		return $wpdb->query(
 			$wpdb->prepare( "DELETE FROM $table_logs WHERE created_at < %s", $cutoff_mysql )
+		);
+	}
+
+	/**
+	 * Purge expired deduplication lock options without touching active locks or unrelated options.
+	 *
+	 * @param int|null $now Optional Unix timestamp cutoff (defaults to time()).
+	 * @return int|false Number of deleted rows, or false on DB error.
+	 */
+	public static function purge_expired_dedup_locks( $now = null ) {
+		global $wpdb;
+		$cutoff = null === $now ? time() : intval( $now );
+		$like   = $wpdb->esc_like( 'zappress_dedup_' ) . '%';
+
+		return $wpdb->query(
+			$wpdb->prepare(
+				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s AND CAST(option_value AS UNSIGNED) < %d",
+				$like,
+				$cutoff
+			)
 		);
 	}
 }

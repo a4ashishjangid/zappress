@@ -27,8 +27,8 @@ desktop.ini
 
 # ── Environment / secrets ────────────────────────────────────
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # ── WordPress log files ───────────────────────────────────────
 debug.log
@@ -39,6 +39,12 @@ uploads/zappress-logs/
 
 # ── Release zip output ───────────────────────────────────────
 releases/
+*.zip
+
+# ── Test & Playwright artifacts ──────────────────────────────
+test-results/
+playwright-report/
+.auth/
 
 # ── Misc ─────────────────────────────────────────────────────
 npm-debug.log*
