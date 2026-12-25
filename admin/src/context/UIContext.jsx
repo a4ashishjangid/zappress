@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useRef } from 'react';
+import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
 import { CheckCircle, XCircle, AlertTriangle, Info, X, AlertOctagon } from 'lucide-react';
 
 /* ── Context ────────────────────────────────────────────────── */
@@ -35,6 +35,7 @@ function Toast({ id, type = 'info', message, onDismiss }) {
       <p style={{ flex: 1, fontSize: 13, color: '#0F172A', margin: 0, lineHeight: 1.5 }}>{message}</p>
       <button
         onClick={() => onDismiss(id)}
+        aria-label="Dismiss notification"
         style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, color: '#94A3B8', flexShrink: 0 }}
       >
         <X style={{ width: 14, height: 14 }} />
@@ -45,11 +46,23 @@ function Toast({ id, type = 'info', message, onDismiss }) {
 
 /* ── Confirm Dialog ─────────────────────────────────────────── */
 function ConfirmDialog({ config, onResolve }) {
+  useEffect(() => {
+    if (!config) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onResolve(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [config, onResolve]);
+
   if (!config) return null;
   const { title, message, confirmLabel = 'Confirm', cancelLabel = 'Cancel', danger = false } = config;
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="zappress-confirm-title"
       style={{
         position: 'fixed', inset: 0, zIndex: 999999,
         background: 'rgba(15,23,42,0.55)', backdropFilter: 'blur(4px)',
@@ -72,7 +85,7 @@ function ConfirmDialog({ config, onResolve }) {
           }}>
             <AlertOctagon style={{ width: 18, height: 18, color: danger ? '#EF4444' : '#2563EB' }} />
           </div>
-          <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700, color: '#0F172A' }}>{title}</h3>
+          <h3 id="zappress-confirm-title" style={{ margin: 0, fontSize: 15, fontWeight: 700, color: '#0F172A' }}>{title}</h3>
         </div>
 
         {/* Body */}

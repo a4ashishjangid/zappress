@@ -5,8 +5,23 @@
 @tailwind utilities;
 
 /* =============================================
-   ZAPPRESS DESIGN SYSTEM - Professional SaaS Light
+   ZAPPRESS DESIGN SYSTEM - Linear + Zapier SaaS
    ============================================= */
+
+:root {
+  --zp-bg: #F8FAFC;
+  --zp-surface: #FFFFFF;
+  --zp-border: #E2E8F0;
+  --zp-navy: #0F172A;
+  --zp-accent: #4F46E5;
+  --zp-accent-hover: #4338CA;
+}
+
+.zappress-canvas {
+  background-color: #F8FAFC;
+  background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+  background-size: 20px 20px;
+}
 
 .zappress-admin-wrap {
   position: fixed;
@@ -51,15 +66,15 @@ html.wp-toolbar {
    ============================================= */
 .zappress-card {
   background: #FFFFFF !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
   border: 1px solid #E2E8F0 !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease !important;
 }
 
 .zappress-card:hover {
   border-color: #CBD5E1 !important;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.05) !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
   transform: none !important;
 }
 
@@ -142,6 +157,20 @@ html.wp-toolbar {
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
 }
 
+.zappress-admin-wrap input[type="text"].pl-8  { padding-left: 2rem !important; }
+.zappress-admin-wrap input[type="text"].pl-9  { padding-left: 2.25rem !important; }
+.zappress-admin-wrap input[type="text"].pl-10 { padding-left: 2.5rem !important; }
+
+.zappress-admin-wrap select {
+  padding-right: 2.25rem !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.65rem center !important;
+  background-size: 14px 14px !important;
+}
+
 .zappress-admin-wrap input[type="text"]::placeholder,
 .zappress-admin-wrap input[type="password"]::placeholder,
 .zappress-admin-wrap input[type="email"]::placeholder,
@@ -170,14 +199,20 @@ html.wp-toolbar {
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
 }
 
+.zappress-admin-wrap button:focus-visible,
+.zappress-admin-wrap a:focus-visible {
+  outline: 2px solid #2563EB !important;
+  outline-offset: 2px !important;
+}
+
 /* =============================================
    BUTTON SYSTEM
    ============================================= */
 
 /* Primary Button */
 .zappress-btn-primary {
-  background-color: #2563EB !important;
-  border: 1px solid #2563EB !important;
+  background-color: #4F46E5 !important;
+  border: 1px solid #4F46E5 !important;
   color: #FFFFFF !important;
   cursor: pointer;
   font-weight: 600 !important;
@@ -185,21 +220,21 @@ html.wp-toolbar {
   font-family: 'Inter', sans-serif !important;
   transition: all 0.15s ease !important;
   border-radius: 8px !important;
-  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2) !important;
+  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25) !important;
 }
 .zappress-btn-primary:hover {
-  background-color: #1D4ED8 !important;
-  border-color: #1D4ED8 !important;
-  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.25) !important;
+  background-color: #4338CA !important;
+  border-color: #4338CA !important;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.28) !important;
   transform: translateY(-1px);
 }
 .zappress-btn-primary:active {
   transform: translateY(0) !important;
-  background-color: #1E40AF !important;
+  background-color: #3730A3 !important;
 }
 .zappress-btn-primary:disabled {
-  background-color: #93C5FD !important;
-  border-color: #93C5FD !important;
+  background-color: #A5B4FC !important;
+  border-color: #A5B4FC !important;
   cursor: not-allowed !important;
   box-shadow: none !important;
   transform: none !important;

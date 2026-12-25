@@ -85,8 +85,8 @@ export default function Settings({ apiRequest }) {
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Settings</h1>
-        <p className="text-sm mt-0.5 text-slate-500">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Settings</h1>
+        <p className="text-sm mt-1 text-slate-500">
           Configure error retry behavior and failure notification channels.
         </p>
       </div>
@@ -110,7 +110,7 @@ export default function Settings({ apiRequest }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5 text-slate-500">
                 Max Retry Attempts

@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Trait for managing log file actions.
  *
- * @since 0.0.1
+ * @since 1.0.0
  */
 trait ZapPress_Logger {
 

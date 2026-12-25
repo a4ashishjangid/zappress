@@ -2,7 +2,7 @@
 /**
  * Fired when the plugin is uninstalled.
  *
- * @since 0.0.1
+ * @since 1.0.0
  */
 
 // If uninstall not called from WordPress, exit.
@@ -28,9 +28,17 @@ foreach ( $tables as $table ) {
 delete_option( 'zappress_encryption_key' );
 delete_option( 'zappress_settings_retry_interval' );
 delete_option( 'zappress_settings_max_retries' );
+delete_option( 'zappress_settings_notify_email' );
+delete_option( 'zappress_settings_notify_webhook' );
+delete_option( 'zappress_settings_webhook_url' );
+delete_option( 'zappress_db_version' );
+delete_option( 'zappress_last_daily_purge' );
+delete_option( 'zappress_cron_lock' );
 
 // Delete any option that begins with zappress_workflow_last_run_
-$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'zappress_workflow_last_run_%'" );
+$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'zappress_workflow_last_run_%' OR option_name LIKE 'zappress_last_trigger_%'" );
+
+delete_site_transient( 'zappress_github_release_cache' );
 
 // Delete cached logs directory if it exists
 $upload_dir = wp_upload_dir();
