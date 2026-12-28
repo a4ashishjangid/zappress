@@ -39,7 +39,7 @@ For custom trigger events, private action nodes, or proprietary CRM integrations
 * **Notion (`notion_create_page`)**: Database page creation via `/v1/pages` (`Notion-Version: 2022-06-28`).
 * **Zoho CRM (`zoho_crm_upsert_lead`)**: Regional OAuth 2.0 (`zoho.com`, `zoho.eu`, `zoho.in`, `zoho.com.au`) and Leads upsert (`/crm/v6/Leads/upsert`).
 
-= 25 Prebuilt Workflow Templates =
+= 21 Prebuilt Workflow Templates =
 
 **AI & Content Automation (Coming Soon — Read-Only Preview)**
 1. Auto-Generate SEO Title & Meta Description (`openai_auto_seo_description`)
@@ -53,30 +53,26 @@ For custom trigger events, private action nodes, or proprietary CRM integrations
 7. WooCommerce Payment Confirmation via WhatsApp Cloud API (`wc_order_whatsapp_confirmation`)
 8. WooCommerce Low Stock Alert via Email (`wc_low_stock_email_alert`)
 9. WooCommerce Refund to Google Sheets (`wc_refund_google_sheets`)
-10. WooCommerce Payment to Razorpay Tracking (`wc_order_razorpay_tracking`)
-11. WooCommerce Customer Spending VIP Alert (`wc_vip_spending_alert`)
+10. WooCommerce Customer Spending VIP Alert (`wc_vip_spending_alert`)
 
 **CRM & Lead Management**
-12. WooCommerce to HubSpot CRM Sync (`woocommerce_hubspot_sync`)
-13. WordPress Registration to HubSpot (`wp_user_hubspot_sync`)
-14. Contact Form 7 to Brevo (`cf7_brevo_sync`)
-15. WooCommerce Customer to Zoho CRM (`wc_customer_zoho_crm`)
+11. WooCommerce to HubSpot CRM Sync (`woocommerce_hubspot_sync`)
+12. WordPress Registration to HubSpot (`wp_user_hubspot_sync`)
+13. Contact Form 7 to Brevo (`cf7_brevo_sync`)
+14. WooCommerce Customer to Zoho CRM (`wc_customer_zoho_crm`)
 
 **Marketing & Social Media**
-16. WordPress Post Auto-Summarize & Share (`post_linkedin_ai_share`) *(Coming Soon — Read-Only Preview)*
-17. WooCommerce New Customer to Mailchimp (`wc_new_customer_mailchimp`)
+15. WordPress Post Auto-Summarize & Share (`post_linkedin_ai_share`) *(Coming Soon — Read-Only Preview)*
+16. WooCommerce New Customer to Mailchimp (`wc_new_customer_mailchimp`)
 
 **Communication & Notifications**
-18. WooCommerce New Order Alert via Telegram (`wc_order_telegram_alert`)
-19. WordPress New User Alert via Slack (`wp_new_user_slack_alert`)
-20. Workflow Failure Notification via Discord (`zappress_failure_discord_alert`)
+17. WordPress New User Alert via Slack (`wp_new_user_slack_alert`)
 
 **Forms & Data Management**
-21. Contact Lead Webhook to Google Sheets (`webhook_google_sheets_lead`)
-22. Contact Form 7 to Google Sheets (`cf7_google_sheets`)
-23. WooCommerce Order to Google Sheets (`wc_order_google_sheets`)
-24. WooCommerce Order to Airtable (`wc_order_airtable`)
-25. WordPress Form to Notion Database (`cf7_notion_database`)
+18. Contact Lead Webhook to Google Sheets (`webhook_google_sheets_lead`)
+19. Contact Form 7 to Google Sheets (`cf7_google_sheets`)
+20. WooCommerce Order to Google Sheets (`wc_order_google_sheets`)
+21. WordPress Form to Notion Database (`cf7_notion_database`)
 
 = Security & Reliability =
 * **AES-256-GCM Encryption**: Credentials are encrypted at rest with HKDF-SHA256 key derivation (plus legacy AES-256-CTR read fallback).
@@ -105,10 +101,10 @@ Yes. WooCommerce order triggers and `wc_order_meta` response mappings use WooCom
 1. ZapPress Dashboard showing workflow metrics, recent execution activity, and integration status (`assets/screenshots/dashboard.png`).
 2. Workflows list with live active/paused toggles, step summaries, and manual Run Now controls (`assets/screenshots/workflows.png`).
 3. Visual Workflow Builder displaying a WooCommerce trigger, conditional filter, and Slack action step (`assets/screenshots/workflow-editor.png`).
-4. Template Library displaying all 25 prebuilt workflows organized by category (`assets/screenshots/templates.png`).
+4. Template Library displaying all 21 prebuilt workflows organized by category (`assets/screenshots/templates.png`).
 5. Help & Documentation screen with step-by-step app creation and credential setup guides (`assets/screenshots/help.png`).
 
 == Changelog ==
 
 = 1.0.0 =
-* Initial release with core workflow engine, AES-256-GCM encryption, SSRF protection, OAuth 2.0 foundation, 13 native integrations, 17 triggers, WP-Cron scheduler reliability, and 25 prebuilt workflow templates with in-app setup guides.
+* Initial release with core workflow engine, AES-256-GCM encryption, SSRF protection, OAuth 2.0 foundation, 13 native integrations, 17 triggers, WP-Cron scheduler reliability, and 21 prebuilt workflow templates with in-app setup guides.

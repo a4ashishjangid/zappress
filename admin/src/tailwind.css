@@ -24,6 +24,21 @@
 }
 
 .zappress-admin-wrap {
+  position: relative;
+  margin: 16px 20px 0 0;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: calc(100vh - 110px);
+  display: flex;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  color: #0F172A;
+  background: #F8FAFC !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+/* WordPress Dashboard Fullscreen Overrides (active only in Full View) */
+body.zappress-full-view .zappress-admin-wrap {
   position: fixed;
   top: 0;
   left: 0;
@@ -32,32 +47,28 @@
   margin: 0 !important;
   border: none !important;
   border-radius: 0 !important;
-  display: flex;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
-  color: #0F172A;
   z-index: 99999;
-  background: #F8FAFC !important;
+  box-shadow: none !important;
 }
 
-/* WordPress Dashboard Fullscreen Overrides */
-#adminmenuback,
-#adminmenuwrap,
-#wpadminbar,
-#wpfooter {
+body.zappress-full-view #adminmenuback,
+body.zappress-full-view #adminmenuwrap,
+body.zappress-full-view #wpadminbar,
+body.zappress-full-view #wpfooter {
   display: none !important;
 }
 
-#wpcontent {
+body.zappress-full-view #wpcontent {
   margin-left: 0 !important;
   padding: 0 !important;
   min-height: 100vh !important;
 }
 
-#wpbody-content {
+body.zappress-full-view #wpbody-content {
   padding-bottom: 0 !important;
 }
 
-html.wp-toolbar {
+html.zappress-full-view-html.wp-toolbar {
   padding-top: 0 !important;
 }
 

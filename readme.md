@@ -16,7 +16,7 @@ ZapPress is a self-hosted workflow automation plugin for WordPress. It connects 
 2. [Key Features](#key-features)
 3. [How ZapPress Works](#how-zappress-works)
 4. [Supported Integrations](#supported-integrations)
-5. [All 25 Ready-Made Templates (By Category)](#all-25-ready-made-templates-by-category)
+5. [All 21 Ready-Made Templates (By Category)](#all-21-ready-made-templates-by-category)
    - [AI & Content Automation](#ai--content-automation)
    - [WooCommerce & E-commerce](#woocommerce--e-commerce)
    - [CRM & Lead Management](#crm--lead-management)
@@ -47,7 +47,7 @@ ZapPress is a WordPress-native automation platform (`v1.0.0`) designed for site 
 Instead of routing sensitive customer, order, or form data through third-party automation SaaS platforms, ZapPress runs inside your own WordPress installation:
 
 - **Visual Workflow Builder**: Chain triggers, conditional logic gates, native integrations, and custom HTTP requests in a single interface.
-- **25 Prebuilt Templates**: Import ready-to-configure workflows for AI content generation, CRM syncing, team alerts, e-commerce operations, and spreadsheet/database logging.
+- **21 Prebuilt Templates**: Import ready-to-configure workflows for AI content generation, CRM syncing, team alerts, e-commerce operations, and spreadsheet/database logging.
 - **Encrypted Credential Vault**: API tokens and OAuth 2.0 credentials are encrypted at rest inside your WordPress database and never sent back to the browser.
 
 ---
@@ -56,7 +56,7 @@ Instead of routing sensitive customer, order, or form data through third-party a
 
 - **17 Event, Schedule, and Webhook Triggers** across WordPress Core, WooCommerce, Contact Form 7, ZapPress internal failure events, WP-Cron schedules, and inbound webhooks.
 - **13 Native Integrations** registered in `ZapPress_Integration_Registry`, plus flexible `api_call` steps for HubSpot CRM, Google Sheets Apps Script, and custom REST endpoints.
-- **25 Prebuilt Workflow Templates** organized into 6 business categories, each importing in `paused` mode with structural duplicate detection and zero embedded secrets.
+- **21 Prebuilt Workflow Templates** organized into 6 business categories, each importing in `paused` mode with structural duplicate detection and zero embedded secrets.
 - **Conditional Branching (`condition`)**: Gate workflow execution with 9 comparison operators (`equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `greater_than`, `less_than`, `is_empty`, `is_not_empty`).
 - **Response Mapping (`response_mapping`)**: Persist API or AI step outputs back into `user_meta`, `post_meta`, WooCommerce `wc_order_meta` (via CRUD APIs for Legacy CPT & HPOS compatibility), or Advanced Custom Fields (`acf`).
 - **Automatic Retries & Failure Alerts**: Transient failures (`0`, `429`, `5xx`) queue background WP-Cron retries (`1m`, `5m`, or `1h` intervals, up to 10 attempts) with optional admin email and failure webhook notifications.
@@ -101,11 +101,11 @@ Instead of routing sensitive customer, order, or form data through third-party a
 
 ---
 
-## All 25 Ready-Made Templates (By Category)
+## All 21 Ready-Made Templates (By Category)
 
-All 25 templates are registered in `ZapPress_API::get_templates()`, organized across **6 categories**. Every imported template starts **Paused** (`status: paused`) so you can bind credentials and review mappings before activating it.
+All 21 templates are registered in `ZapPress_API::get_templates()`, organized across **6 categories**. Every imported template starts **Paused** (`status: paused`) so you can bind credentials and review mappings before activating it.
 
-> **Note:** AI-powered templates (all 6 templates in **AI & Content Automation** plus **#16 WordPress Post Auto-Summarize & Share**) are currently marked **Coming Soon** (shown in read-only preview mode in the Template Library with importing disabled).
+> **Note:** AI-powered templates (all 6 templates in **AI & Content Automation** plus **#15 WordPress Post Auto-Summarize & Share**) are currently marked **Coming Soon** (shown in read-only preview mode in the Template Library with importing disabled).
 
 ![ZapPress Template Library](assets/screenshots/templates.png)
 
@@ -242,22 +242,7 @@ All 25 templates are registered in `ZapPress_API::get_templates()`, organized ac
 - **Example usage**: Every refunded order appends a clean accounting row with order total, refund amount, and currency.
 - **Limitations & prerequisites**: Requires active WooCommerce and a deployed Google Apps Script Web App (ZapPress includes a built-in step-by-step Apps Script setup modal under **API Credentials → Google Sheets setup**).
 
-#### 10. WooCommerce Payment to Razorpay Tracking (`wc_order_razorpay_tracking`)
-
-- **Purpose**: Verifies Razorpay-paid WooCommerce orders by fetching payment status and method from Razorpay and saving them to WooCommerce order metadata.
-- **Business problem it solves**: Provides authoritative payment method and capture status directly on WooCommerce orders for reconciliation and support.
-- **Trigger**: `wc_order_paid` (`dedup_window: 300`).
-- **Workflow / Actions**:
-  1. `condition` checks `{{trigger.payment_method}}` `equals` `razorpay` (non-Razorpay orders halt cleanly without calling Razorpay).
-  2. `razorpay_fetch_payment` (`GET /v1/payments/{id}`) fetches `{{trigger.transaction_id}}`.
-  3. Two `response_mapping` steps save `_razorpay_payment_status` and `_razorpay_payment_method` to `wc_order_meta` on `{{trigger.order_id}}`.
-- **Applications & integrations**: WooCommerce, Razorpay (`razorpay`).
-- **Required credentials**: Razorpay Basic Auth (`Key ID` as Username, `Key Secret` as Password).
-- **Configuration fields**: Bind your Razorpay credential on Step 2; verify your WooCommerce Razorpay gateway ID is `razorpay`.
-- **Example usage**: A UPI or card payment completes via Razorpay and ZapPress records `_razorpay_payment_method` (`upi`, `card`, etc.) and `_razorpay_payment_status` on the order.
-- **Limitations & prerequisites**: Requires active WooCommerce, Razorpay gateway orders with a non-empty `transaction_id`, and `dedup_window: 300`.
-
-#### 11. WooCommerce Customer Spending VIP Alert (`wc_vip_spending_alert`)
+#### 10. WooCommerce Customer Spending VIP Alert (`wc_vip_spending_alert`)
 
 - **Purpose**: Sends an email alert to the store admin when a completed order pushes a registered customer's lifetime spend above the VIP threshold (default `500`).
 - **Business problem it solves**: Enables high-touch VIP outreach (thank-you notes, loyalty perks, account management) the moment a customer crosses a spending milestone.
@@ -275,7 +260,7 @@ All 25 templates are registered in `ZapPress_API::get_templates()`, organized ac
 
 ### CRM & Lead Management
 
-#### 12. WooCommerce to HubSpot CRM Sync (`woocommerce_hubspot_sync`)
+#### 11. WooCommerce to HubSpot CRM Sync (`woocommerce_hubspot_sync`)
 
 - **Purpose**: Upserts WooCommerce customers as HubSpot CRM contacts whenever a new order is created and saves the HubSpot Contact ID back to the order.
 - **Business problem it solves**: Keeps sales and marketing CRM contact records synchronized with store orders without manual CSV imports.
@@ -289,7 +274,7 @@ All 25 templates are registered in `ZapPress_API::get_templates()`, organized ac
 - **Example usage**: Every new WooCommerce checkout creates or updates the customer's HubSpot contact and links the HubSpot ID to the order.
 - **Limitations & prerequisites**: Requires active WooCommerce and a HubSpot Private App token.
 
-#### 13. WordPress Registration to HubSpot (`wp_user_hubspot_sync`)
+#### 12. WordPress Registration to HubSpot (`wp_user_hubspot_sync`)
 
 - **Purpose**: Automatically creates or updates a HubSpot CRM contact whenever a new WordPress user registers and stores the HubSpot ID in WordPress user meta.
 - **Business problem it solves**: Ensures membership, community, or SaaS WordPress signups immediately enter your HubSpot CRM pipeline.
@@ -303,7 +288,7 @@ All 25 templates are registered in `ZapPress_API::get_templates()`, organized ac
 - **Example usage**: A user registers on a WordPress membership portal and appears in HubSpot within seconds.
 - **Limitations & prerequisites**: Requires a HubSpot Private App token; uses a 300-second deduplication window.
 
-#### 14. Contact Form 7 to Brevo (`cf7_brevo_sync`)
+#### 13. Contact Form 7 to Brevo (`cf7_brevo_sync`)
 
 - **Purpose**: Creates or updates a Brevo CRM contact whenever someone submits a Contact Form 7 form.
 - **Business problem it solves**: Routes website contact/lead form inquiries directly into Brevo campaigns and CRM lists without manual export.
@@ -316,7 +301,7 @@ All 25 templates are registered in `ZapPress_API::get_templates()`, organized ac
 - **Example usage**: A visitor submits a newsletter or demo request form and is added/updated in Brevo immediately.
 - **Limitations & prerequisites**: Requires Contact Form 7 active; default field mapping expects `your-email` and `your-name` (editable if your form uses different field tags).
 
-#### 15. WooCommerce Customer to Zoho CRM (`wc_customer_zoho_crm`)
+#### 14. WooCommerce Customer to Zoho CRM (`wc_customer_zoho_crm`)
 
 - **Purpose**: Creates or updates a Zoho CRM lead whenever a WooCommerce order is created using Zoho's regional OAuth 2.0 API, and saves the Zoho Lead ID to WooCommerce order meta.
 - **Business problem it solves**: Connects WooCommerce stores hosted globally to the matching regional Zoho CRM data center (`US`, `EU`, `IN`, `AU`).
@@ -334,7 +319,7 @@ All 25 templates are registered in `ZapPress_API::get_templates()`, organized ac
 
 ### Marketing & Social Media
 
-#### 16. WordPress Post Auto-Summarize & Share (`post_linkedin_ai_share`) *(Coming Soon — Read-Only Preview)*
+#### 15. WordPress Post Auto-Summarize & Share (`post_linkedin_ai_share`) *(Coming Soon — Read-Only Preview)*
 
 - **Purpose**: Generates an AI summary of a newly published WordPress post using OpenAI and publishes it to LinkedIn with the article link.
 - **Business problem it solves**: Automates social distribution for new blog content without manually drafting and pasting summaries into LinkedIn.
@@ -348,7 +333,7 @@ All 25 templates are registered in `ZapPress_API::get_templates()`, organized ac
 - **Example usage**: Publishing a company blog post automatically shares a crisp 2-sentence takeaway and link on the author's LinkedIn feed.
 - **Limitations & prerequisites**: Requires approved LinkedIn Developer App products (*Sign In with LinkedIn using OpenID Connect* and *Share on LinkedIn*); LinkedIn access tokens expire and require reconnection when refresh tokens are absent.
 
-#### 17. WooCommerce New Customer to Mailchimp (`wc_new_customer_mailchimp`)
+#### 16. WooCommerce New Customer to Mailchimp (`wc_new_customer_mailchimp`)
 
 - **Purpose**: Adds or updates WooCommerce order customers in a Mailchimp audience using idempotent email upsert and double opt-in (`pending`) by default.
 - **Business problem it solves**: Grows your email marketing audience from store buyers while respecting double opt-in consent and avoiding duplicate subscriber errors.
@@ -365,20 +350,7 @@ All 25 templates are registered in `ZapPress_API::get_templates()`, organized ac
 
 ### Communication & Notifications
 
-#### 18. WooCommerce New Order Alert via Telegram (`wc_order_telegram_alert`)
-
-- **Purpose**: Sends an instant Telegram Bot notification to a chat or group whenever a new WooCommerce order is created.
-- **Business problem it solves**: Gives store owners and fulfillment teams real-time mobile order visibility without refreshing wp-admin.
-- **Trigger**: `wc_order_created`.
-- **Workflow / Actions**:
-  1. `telegram_send_message` sends `order_number`, `billing_name`, `billing_email`, `total`, and `status` to the configured `chat_id`.
-- **Applications & integrations**: WooCommerce, Telegram (`telegram`).
-- **Required credentials**: Telegram Bot Token (created via `@BotFather`, stored as `Bearer Token`).
-- **Configuration fields**: Bind your Telegram credential and enter the numeric target `chat_id` (user, group, or channel ID).
-- **Example usage**: Fulfillment staff get an immediate Telegram ping as soon as a new order arrives.
-- **Limitations & prerequisites**: Requires active WooCommerce and that the bot has been started by the user or added to the target group/channel.
-
-#### 19. WordPress New User Alert via Slack (`wp_new_user_slack_alert`)
+#### 17. WordPress New User Alert via Slack (`wp_new_user_slack_alert`)
 
 - **Purpose**: Posts a Slack channel message whenever a new WordPress user account is registered.
 - **Business problem it solves**: Keeps community managers, ops, or sales teams informed of new signups directly in Slack.
@@ -391,24 +363,11 @@ All 25 templates are registered in `ZapPress_API::get_templates()`, organized ac
 - **Example usage**: Posting signup alerts to `#signups` or `#community-ops` when a new user registers.
 - **Limitations & prerequisites**: The Slack bot app must be invited to private channels (or have `chat:write.public` for public channels).
 
-#### 20. Workflow Failure Notification via Discord (`zappress_failure_discord_alert`)
-
-- **Purpose**: Posts a formatted Discord alert via Incoming Webhook whenever any ZapPress workflow fails.
-- **Business problem it solves**: Gives engineering or site-ops teams immediate visibility into broken API keys, expired tokens, or external outages.
-- **Trigger**: `zappress_workflow_failed` (includes strict recursion guard so a failure in the alert workflow itself cannot loop).
-- **Workflow / Actions**:
-  1. `discord_send_message` posts `workflow_name`, `workflow_id`, `step_id`, `step_type`, `error_message`, and `failed_at`.
-- **Applications & integrations**: ZapPress Internal Events, Discord (`discord`).
-- **Required credentials**: Discord Incoming Webhook URL (saved under **API Credentials** as Discord Webhook).
-- **Configuration fields**: Bind your Discord Webhook credential on Step 1.
-- **Example usage**: An expired OpenAI key causes a workflow failure, and `#ops-alerts` on Discord receives the exact step and error summary immediately.
-- **Limitations & prerequisites**: Requires a valid Discord channel webhook URL.
-
 ---
 
 ### Forms & Data Management
 
-#### 21. Contact Lead Webhook to Google Sheets (`webhook_google_sheets_lead`)
+#### 18. Contact Lead Webhook to Google Sheets (`webhook_google_sheets_lead`)
 
 - **Purpose**: Receives custom inbound JSON webhook payloads and appends each lead as a row in a Google Sheet.
 - **Business problem it solves**: Captures leads from landing pages, external apps, or static sites directly into Google Sheets without intermediate paid connectors.
@@ -421,7 +380,7 @@ All 25 templates are registered in `ZapPress_API::get_templates()`, organized ac
 - **Example usage**: Forwarding lead captures from a custom Webflow/Next.js microsite into a shared Google Sheet.
 - **Limitations & prerequisites**: Requires deploying a Google Apps Script Web App (instructions available in-app via **API Credentials → Google Sheets setup**).
 
-#### 22. Contact Form 7 to Google Sheets (`cf7_google_sheets`)
+#### 19. Contact Form 7 to Google Sheets (`cf7_google_sheets`)
 
 - **Purpose**: Appends a new row to a Google Sheet every time a visitor submits a Contact Form 7 form.
 - **Business problem it solves**: Turns Contact Form 7 submissions into a structured, shareable spreadsheet log automatically.
@@ -434,7 +393,7 @@ All 25 templates are registered in `ZapPress_API::get_templates()`, organized ac
 - **Example usage**: Logging all contact inquiries with timestamps and referring page URLs into a Google Sheet for your support team.
 - **Limitations & prerequisites**: Requires Contact Form 7 active; default payload assumes standard CF7 field names (`your-name`, `your-email`, `your-subject`, `your-message`).
 
-#### 23. WooCommerce Order to Google Sheets (`wc_order_google_sheets`)
+#### 20. WooCommerce Order to Google Sheets (`wc_order_google_sheets`)
 
 - **Purpose**: Appends a row to a Google Sheet via Apps Script whenever a new WooCommerce order is created.
 - **Business problem it solves**: Gives non-technical operations or accounting staff a live spreadsheet view of incoming store orders.
@@ -447,20 +406,7 @@ All 25 templates are registered in `ZapPress_API::get_templates()`, organized ac
 - **Example usage**: Maintaining a live daily fulfillment tracker in Google Sheets for warehouse staff.
 - **Limitations & prerequisites**: Requires active WooCommerce and a deployed Google Apps Script Web App; includes a 300-second deduplication window.
 
-#### 24. WooCommerce Order to Airtable (`wc_order_airtable`)
-
-- **Purpose**: Creates a new record in an Airtable base table whenever a WooCommerce order is created.
-- **Business problem it solves**: Feeds e-commerce orders into Airtable for custom fulfillment boards, production tracking, or reporting.
-- **Trigger**: `wc_order_created` (`dedup_window: 300`).
-- **Workflow / Actions**:
-  1. `airtable_create_record` (`POST https://api.airtable.com/v0/{baseId}/{tableName}`) writes `Order ID`, `Order Number`, `Customer Name`, `Customer Email`, `Total`, `Currency`, and `Status` into the `Orders` table.
-- **Applications & integrations**: WooCommerce, Airtable (`airtable`).
-- **Required credentials**: Airtable Personal Access Token (`Bearer Token` with `data.records:write` scope).
-- **Configuration fields**: Bind your Airtable credential, replace `YOUR_BASE_ID` with your `app...` Base ID, and ensure your Airtable table (`Orders` by default) has matching column names.
-- **Example usage**: Syncing custom print-on-demand or made-to-order WooCommerce orders into an Airtable production pipeline.
-- **Limitations & prerequisites**: Requires active WooCommerce and matching Airtable field names/types.
-
-#### 25. WordPress Form to Notion Database (`cf7_notion_database`)
+#### 21. WordPress Form to Notion Database (`cf7_notion_database`)
 
 - **Purpose**: Creates a new page in a Notion database whenever someone submits a Contact Form 7 form.
 - **Business problem it solves**: Captures form submissions directly into a team's Notion CRM, bug tracker, or editorial inbox.

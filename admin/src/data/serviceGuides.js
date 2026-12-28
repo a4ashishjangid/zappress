@@ -150,7 +150,7 @@ export const getServiceGuides = () => {
         { label: 'Open @BotFather in Telegram', url: 'https://t.me/BotFather' },
         { label: 'Telegram Bot API Docs', url: 'https://core.telegram.org/bots#how-do-i-create-a-bot' },
       ],
-      templates: ['WooCommerce New Order Alert via Telegram'],
+      templates: [],
       getCredentialSteps: [
         'Open Telegram, search for @BotFather (verified blue checkmark), and tap Start.',
         'Send /newbot, enter a display name (e.g. "My Store Orders") and a username ending in "bot" (e.g. "mystore_orders_bot").',
@@ -164,8 +164,7 @@ export const getServiceGuides = () => {
         'Paste your Bot Token (123456789:ABCdef...) and click Save Credentials.',
       ],
       templateConfigSteps: [
-        'Import "WooCommerce New Order Alert via Telegram" from ZapPress → Templates.',
-        'Open it in ZapPress → Workflows and edit Step 1 (Telegram Send Message).',
+        'Create or open a workflow in ZapPress → Workflows and add a Telegram Send Message step.',
         'Select your Telegram Bot credential, enter your Chat ID, and customize the Message Text if needed.',
         'Save and set the workflow to Active.',
       ],
@@ -262,7 +261,7 @@ export const getServiceGuides = () => {
       links: [
         { label: 'Discord Webhook Intro', url: 'https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks' },
       ],
-      templates: ['Workflow Failure Notification via Discord'],
+      templates: [],
       getCredentialSteps: [
         'Open Discord and navigate to the text channel where you want failure alerts.',
         'Click the Edit Channel gear icon → Integrations → Webhooks → click "New Webhook".',
@@ -274,8 +273,8 @@ export const getServiceGuides = () => {
         'Paste the full Discord Webhook URL into Bearer Token and click Save Credentials (encrypted and redacted from logs).',
       ],
       templateConfigSteps: [
-        'Import "Workflow Failure Notification via Discord" from ZapPress → Templates.',
-        'Open it in ZapPress → Workflows, select your Discord Webhook credential in Step 1 (Discord Send Message), review Message Content, save, and activate.',
+        'Create or open a workflow in ZapPress → Workflows and add a Discord Send Message step.',
+        'Select your Discord Webhook credential, enter the Message Content, save, and activate.',
       ],
       troubleshooting: 'Only official https://discord.com/api/webhooks/... or https://discordapp.com/api/webhooks/... URLs are accepted. ZapPress includes a recursion guard so a failing Discord alert never loops.',
     },
@@ -297,7 +296,7 @@ export const getServiceGuides = () => {
         { label: 'Create Airtable Token', url: 'https://airtable.com/create/tokens' },
         { label: 'Open Airtable', url: 'https://airtable.com' },
       ],
-      templates: ['WooCommerce Order to Airtable'],
+      templates: [],
       getCredentialSteps: [
         'In Airtable, create a Base and a Table named "Orders" with columns: Order ID, Order Number, Customer Name, Customer Email, Total, Currency, Status.',
         'Open airtable.com/create/tokens and click "+ Create new token".',
@@ -310,9 +309,8 @@ export const getServiceGuides = () => {
         'Paste your pat... token and click Save Credentials.',
       ],
       templateConfigSteps: [
-        'Import "WooCommerce Order to Airtable" from ZapPress → Templates.',
-        'Open it in ZapPress → Workflows and edit Step 1 (Airtable Create Record).',
-        'Select your Airtable credential, replace YOUR_BASE_ID with your app... Base ID, confirm Table Name ("Orders"), and ensure JSON keys match your column names.',
+        'Create or open a workflow in ZapPress → Workflows and add an Airtable Create Record step.',
+        'Select your Airtable credential, enter your app... Base ID, confirm Table Name ("Orders"), and ensure JSON keys match your column names.',
         'Save and set the workflow to Active.',
       ],
       troubleshooting: 'HTTP 422 "UNKNOWN_FIELD_NAME" means a JSON key in Record Fields does not match your Airtable table column name (exact case matters).',
@@ -410,7 +408,7 @@ export const getServiceGuides = () => {
         { label: 'Open Razorpay API Keys', url: 'https://dashboard.razorpay.com/app/keys' },
         { label: 'Razorpay Payments API Docs', url: 'https://razorpay.com/docs/api/payments/fetch-with-id/' },
       ],
-      templates: ['WooCommerce Payment to Razorpay Tracking'],
+      templates: [],
       getCredentialSteps: [
         'Sign in at dashboard.razorpay.com and switch between Test Mode or Live Mode as needed.',
         'Go to Account & Settings → API Keys (under Website and app settings).',
@@ -422,9 +420,8 @@ export const getServiceGuides = () => {
         'Enter your Razorpay Key ID as Username and Key Secret as Password, then click Save Credentials.',
       ],
       templateConfigSteps: [
-        'Import "WooCommerce Payment to Razorpay Tracking" from ZapPress → Templates.',
-        'Open it in ZapPress → Workflows and select your Razorpay credential in Step 1 (Razorpay Fetch Payment).',
-        'Keep Payment ID set to {{trigger.transaction_id}} and keep Steps 2 & 3 (Response Mapping) as-is to save _razorpay_payment_status and _razorpay_payment_method to WooCommerce order meta.',
+        'Create or open a workflow in ZapPress → Workflows and add a Razorpay Fetch Payment step.',
+        'Select your Razorpay credential, set Payment ID to {{trigger.transaction_id}}, and optionally map _razorpay_payment_status / _razorpay_payment_method via Response Mapping.',
         'Save and set the workflow to Active.',
       ],
       troubleshooting: 'HTTP 401 means the Key ID or Key Secret is wrong or mismatched between Test/Live mode. Missing transaction_id means the order was not paid via Razorpay.',

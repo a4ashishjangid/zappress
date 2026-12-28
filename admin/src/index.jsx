@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import Dashboard from './components/Dashboard';
 import Workflows from './components/Workflows';
@@ -10,7 +10,7 @@ import Templates from './components/Templates';
 import { UIProvider } from './context/UIContext';
 import './tailwind.css';
 
-import { LayoutDashboard, Share2, LayoutGrid, Shield, FileText, Settings as SettingsIcon, HelpCircle, LogOut, Zap, Menu, X, Plus } from 'lucide-react';
+import { LayoutDashboard, Share2, LayoutGrid, Shield, FileText, Settings as SettingsIcon, HelpCircle, LogOut, Zap, Menu, X, Plus, Maximize2, Minimize2 } from 'lucide-react';
 
 /**
  * Main Application Shell Component
@@ -21,6 +21,25 @@ function App() {
   const [logsWorkflowId, setLogsWorkflowId] = useState('');
   const [activeTab, setActiveTab] = useState(window.zapPressSettings?.current_tab || 'dashboard');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [isFullView, setIsFullView] = useState(() => {
+    try {
+      return window.localStorage.getItem('zappress_full_view') === 'true';
+    } catch (e) {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.body.classList.toggle('zappress-full-view', isFullView);
+    document.documentElement.classList.toggle('zappress-full-view-html', isFullView);
+    try {
+      window.localStorage.setItem('zappress_full_view', String(isFullView));
+    } catch (e) { /* ignore storage errors */ }
+    return () => {
+      document.body.classList.remove('zappress-full-view');
+      document.documentElement.classList.remove('zappress-full-view-html');
+    };
+  }, [isFullView]);
 
   const apiRequest = async (path, options = {}) => {
     const rootUrl = window.zapPressSettings?.root || '/wp-json/';
@@ -75,7 +94,7 @@ function App() {
   const symbolSrc = pluginBase ? `${pluginBase}assets/brand/zappress-symbol.png` : '';
 
   return (
-    <div className="w-full h-full flex flex-col lg:flex-row overflow-hidden bg-slate-50">
+    <div className="w-full flex-1 flex flex-col lg:flex-row overflow-hidden bg-slate-50">
 
       {/* ── Mobile / Tablet Top Bar ── */}
       <header className="lg:hidden flex items-center justify-between px-4 py-3 bg-slate-900 text-white border-b border-slate-800 shrink-0">
@@ -89,14 +108,25 @@ function App() {
           )}
           <span className="font-bold text-sm text-white tracking-tight">ZapPress</span>
         </div>
-        <button
-          type="button"
-          onClick={() => setMobileNavOpen(true)}
-          aria-label="Open navigation menu"
-          className="p-2 rounded-lg text-slate-200 bg-slate-800 border border-slate-700 cursor-pointer"
-        >
-          <Menu className="w-4 h-4" />
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsFullView((v) => !v)}
+            aria-label={isFullView ? 'Exit Full View' : 'Full View'}
+            title={isFullView ? 'Return to WordPress View' : 'Switch to Full View'}
+            className="p-2 rounded-lg text-slate-200 bg-slate-800 border border-slate-700 cursor-pointer"
+          >
+            {isFullView ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen(true)}
+            aria-label="Open navigation menu"
+            className="p-2 rounded-lg text-slate-200 bg-slate-800 border border-slate-700 cursor-pointer"
+          >
+            <Menu className="w-4 h-4" />
+          </button>
+        </div>
       </header>
 
       {/* Mobile Backdrop */}
@@ -222,6 +252,23 @@ function App() {
                 <Plus className="w-3.5 h-3.5" /> Workflows
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => setIsFullView((v) => !v)}
+              aria-pressed={isFullView}
+              title={isFullView ? 'Return to WordPress View' : 'Switch to Full View'}
+              className="zappress-btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-xs"
+            >
+              {isFullView ? (
+                <>
+                  <Minimize2 className="w-3.5 h-3.5 text-slate-600" /> Exit Full View
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="w-3.5 h-3.5 text-slate-600" /> Full View
+                </>
+              )}
+            </button>
           </div>
         </div>
 

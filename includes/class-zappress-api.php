@@ -1671,28 +1671,6 @@ class ZapPress_API extends WP_REST_Controller {
 				]
 			],
 			[
-				'id'             => 'wc_order_telegram_alert',
-				'name'           => __( 'WooCommerce New Order Alert via Telegram', 'zappress' ),
-				'description'    => __( 'Send an instant Telegram Bot notification whenever a new WooCommerce order is created.', 'zappress' ),
-				'category'       => 'CRM',
-				'icon'           => 'Send',
-				'color'          => 'from-sky-500 to-blue-600',
-				'requires'       => [ [ 'slug' => 'telegram', 'label' => 'Telegram Bot Token credential (Bearer / API Key)' ] ],
-				'trigger_type'   => 'wc_order_created',
-				'trigger_config' => (object) [],
-				'steps'          => [
-					[
-						'id'     => 'step_telegram_alert',
-						'type'   => 'telegram_send_message',
-						'config' => [
-							'connection_id' => '',
-							'chat_id'       => '',
-							'text'          => "New WooCommerce Order #{{trigger.order_number}}\nCustomer: {{trigger.billing_name}} ({{trigger.billing_email}})\nTotal: {{trigger.total}}\nStatus: {{trigger.status}}"
-						]
-					]
-				]
-			],
-			[
 				'id'             => 'wc_order_whatsapp_confirmation',
 				'name'           => __( 'WooCommerce Payment Confirmation via WhatsApp Cloud API', 'zappress' ),
 				'description'    => __( 'Send an approved WhatsApp Cloud API template message to the customer when a WooCommerce order is paid.', 'zappress' ),
@@ -1744,27 +1722,6 @@ class ZapPress_API extends WP_REST_Controller {
 				]
 			],
 			[
-				'id'             => 'zappress_failure_discord_alert',
-				'name'           => __( 'Workflow Failure Notification via Discord', 'zappress' ),
-				'description'    => __( 'Automatically post a Discord alert via webhook whenever a ZapPress workflow fails.', 'zappress' ),
-				'category'       => 'CRM',
-				'icon'           => 'AlertTriangle',
-				'color'          => 'from-indigo-500 to-rose-600',
-				'requires'       => [ [ 'slug' => 'discord', 'label' => 'Discord Webhook URL credential (Bearer / API Key)' ] ],
-				'trigger_type'   => 'zappress_workflow_failed',
-				'trigger_config' => (object) [],
-				'steps'          => [
-					[
-						'id'     => 'step_discord_alert',
-						'type'   => 'discord_send_message',
-						'config' => [
-							'connection_id' => '',
-							'content'       => "**ZapPress Workflow Failed**\nWorkflow: {{trigger.workflow_name}} (ID: {{trigger.workflow_id}})\nStep: {{trigger.step_id}} ({{trigger.step_type}})\nError: {{trigger.error_message}}\nTime: {{trigger.failed_at}}"
-						]
-					]
-				]
-			],
-			[
 				'id'             => 'wc_low_stock_email_alert',
 				'name'           => __( 'WooCommerce Low Stock Alert via Email', 'zappress' ),
 				'description'    => __( 'Send an email notification to the store admin whenever a WooCommerce product reaches low stock or out-of-stock.', 'zappress' ),
@@ -1808,37 +1765,6 @@ class ZapPress_API extends WP_REST_Controller {
 								[ 'key' => 'Content-Type', 'value' => 'application/json' ]
 							],
 							'body'    => "{\n  \"order_id\": \"{{trigger.order_id}}\",\n  \"order_number\": \"{{trigger.order_number}}\",\n  \"customer_name\": \"{{trigger.billing_name}}\",\n  \"customer_email\": \"{{trigger.billing_email}}\",\n  \"order_total\": \"{{trigger.total}}\",\n  \"refund_amount\": \"{{trigger.refund_amount}}\",\n  \"currency\": \"{{trigger.currency}}\",\n  \"status\": \"{{trigger.status}}\"\n}"
-						]
-					]
-				]
-			],
-			[
-				'id'             => 'wc_order_airtable',
-				'name'           => __( 'WooCommerce Order to Airtable', 'zappress' ),
-				'description'    => __( 'Create a new Airtable record whenever a WooCommerce order is created.', 'zappress' ),
-				'category'       => 'CRM',
-				'icon'           => 'Database',
-				'color'          => 'from-amber-500 to-yellow-500',
-				'requires'       => [ [ 'slug' => 'airtable', 'label' => 'Airtable Personal Access Token (Bearer)' ] ],
-				'trigger_type'   => 'wc_order_created',
-				'trigger_config' => [ 'dedup_window' => 300 ],
-				'steps'          => [
-					[
-						'id'     => 'step_airtable_record',
-						'type'   => 'airtable_create_record',
-						'config' => [
-							'connection_id' => '',
-							'base_id'       => 'YOUR_BASE_ID',
-							'table_name'    => 'Orders',
-							'fields'        => [
-								'Order ID'       => '{{trigger.order_id}}',
-								'Order Number'   => '{{trigger.order_number}}',
-								'Customer Name'  => '{{trigger.billing_name}}',
-								'Customer Email' => '{{trigger.billing_email}}',
-								'Total'          => '{{trigger.total}}',
-								'Currency'       => '{{trigger.currency}}',
-								'Status'         => '{{trigger.status}}',
-							]
 						]
 					]
 				]
@@ -1958,58 +1884,6 @@ class ZapPress_API extends WP_REST_Controller {
 				]
 			],
 			[
-				'id'             => 'wc_order_razorpay_tracking',
-				'name'           => __( 'WooCommerce Payment to Razorpay Tracking', 'zappress' ),
-				'description'    => __( 'Fetch verified Razorpay payment status and method when a WooCommerce order is paid and store them in order metadata.', 'zappress' ),
-				'category'       => 'CRM',
-				'icon'           => 'CreditCard',
-				'color'          => 'from-blue-600 to-indigo-700',
-				'requires'       => [ [ 'slug' => 'razorpay', 'label' => 'Razorpay Basic Auth credential (Key ID & Key Secret)' ] ],
-				'trigger_type'   => 'wc_order_paid',
-				'trigger_config' => [ 'dedup_window' => 300 ],
-				'steps'          => [
-					[
-						'id'     => 'step_check_razorpay_gateway',
-						'type'   => 'condition',
-						'config' => [
-							'field_value'   => '{{trigger.payment_method}}',
-							'operator'      => 'equals',
-							'compare_value' => 'razorpay',
-						]
-					],
-					[
-						'id'     => 'step_razorpay_fetch',
-						'type'   => 'razorpay_fetch_payment',
-						'config' => [
-							'connection_id' => '',
-							'payment_id'    => '{{trigger.transaction_id}}',
-						]
-					],
-					[
-						'id'     => 'step_map_razorpay_status',
-						'type'   => 'response_mapping',
-						'config' => [
-							'source_value'      => '{{steps.step_razorpay_fetch.status}}',
-							'destination_type'  => 'wc_order_meta',
-							'destination_key'   => '_razorpay_payment_status',
-							'target_id'         => '{{trigger.order_id}}',
-							'require_non_empty' => true,
-						]
-					],
-					[
-						'id'     => 'step_map_razorpay_method',
-						'type'   => 'response_mapping',
-						'config' => [
-							'source_value'      => '{{steps.step_razorpay_fetch.method}}',
-							'destination_type'  => 'wc_order_meta',
-							'destination_key'   => '_razorpay_payment_method',
-							'target_id'         => '{{trigger.order_id}}',
-							'require_non_empty' => true,
-						]
-					]
-				]
-			],
-			[
 				'id'             => 'cf7_notion_database',
 				'name'           => __( 'WordPress Form to Notion Database', 'zappress' ),
 				'description'    => __( 'Create a new page in a Notion database whenever someone submits a Contact Form 7 form.', 'zappress' ),
@@ -2117,7 +1991,6 @@ class ZapPress_API extends WP_REST_Controller {
 			'wc_order_whatsapp_confirmation'     => 'woocommerce',
 			'wc_low_stock_email_alert'           => 'woocommerce',
 			'wc_refund_google_sheets'            => 'woocommerce',
-			'wc_order_razorpay_tracking'         => 'woocommerce',
 			'wc_vip_spending_alert'              => 'woocommerce',
 			'woocommerce_hubspot_sync'           => 'crm_leads',
 			'wp_user_hubspot_sync'               => 'crm_leads',
@@ -2125,13 +1998,10 @@ class ZapPress_API extends WP_REST_Controller {
 			'wc_customer_zoho_crm'               => 'crm_leads',
 			'post_linkedin_ai_share'             => 'marketing_social',
 			'wc_new_customer_mailchimp'          => 'marketing_social',
-			'wc_order_telegram_alert'            => 'communication',
 			'wp_new_user_slack_alert'            => 'communication',
-			'zappress_failure_discord_alert'     => 'communication',
 			'webhook_google_sheets_lead'         => 'forms_data',
 			'cf7_google_sheets'                  => 'forms_data',
 			'wc_order_google_sheets'             => 'forms_data',
-			'wc_order_airtable'                  => 'forms_data',
 			'cf7_notion_database'                => 'forms_data',
 		];
 
